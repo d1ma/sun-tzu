@@ -47,6 +47,21 @@ export const App: React.FC = () => {
           <StrategyLab />
         )}
       </main>
+
+      <footer className="app-footer">
+        <span>
+          Inspired by <em>Master Sun&apos;s Problem</em> by Dana Mackenzie
+        </span>
+        <span className="footer-sep" aria-hidden="true">·</span>
+        <a
+          href="https://www.amazon.com/dp/0691277729"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-link"
+        >
+          View on Amazon ↗
+        </a>
+      </footer>
     </div>
   );
 };

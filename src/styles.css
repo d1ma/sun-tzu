@@ -1963,6 +1963,42 @@ button {
   opacity: 0.85;
 }
 
+/* FOOTER */
+.app-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.app-footer em {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.footer-sep {
+  opacity: 0.5;
+}
+
+.footer-link {
+  color: var(--gold-bright);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
 /* RESPONSIVE */
 @media (max-width: 920px) {
   .lab-grid-two {

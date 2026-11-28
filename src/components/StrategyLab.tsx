@@ -145,7 +145,7 @@ export const StrategyLab: React.FC = () => {
       {/* CONCISE HERO */}
       <section className="lab-hero">
         <div className="lab-hero-copy">
-          <span className="lab-eyebrow">Optimal Strategy · 7v7</span>
+          <span className="lab-eyebrow">Master Sun&apos;s Problem · 7v7</span>
           <h2 className="lab-title">
             Sacrifice #1–#3 on the King&apos;s #5–#7. Shift #4–#7 onto #1–#4.
           </h2>
