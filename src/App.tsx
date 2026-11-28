@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { GameTable } from './components/GameTable';
 import { StrategyLab } from './components/StrategyLab';
 
@@ -62,6 +63,7 @@ export const App: React.FC = () => {
           View on Amazon ↗
         </a>
       </footer>
+      <Analytics />
     </div>
   );
 };
