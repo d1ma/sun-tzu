@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/gametable.tsx","./src/components/playingcard.tsx","./src/components/strategylab.tsx","./src/game/engine.ts","./src/game/sound.ts"],"version":"5.9.3"}
