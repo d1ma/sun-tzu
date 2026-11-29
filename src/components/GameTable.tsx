@@ -9,13 +9,14 @@ import {
   analyzeCompletedMatch,
   dealPresortedHands,
   generateKingOrder,
-  getSlotLabel,
   suitSymbol,
 } from '../game/engine';
 import { sound } from '../game/sound';
+import { Translations } from '../i18n/translations';
 import { PlayingCard } from './PlayingCard';
 
 interface GameTableProps {
+  t: Translations;
   onOpenStrategyLab: () => void;
 }
 
@@ -33,7 +34,10 @@ const INITIAL_STATS: SessionStats = {
   streak: 0,
 };
 
-export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
+export const GameTable: React.FC<GameTableProps> = ({
+  t,
+  onOpenStrategyLab,
+}) => {
   const [revealMode, setRevealMode] = useState<RevealMode>('pure-blind');
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [showCounterfactual, setShowCounterfactual] = useState(false);
@@ -254,56 +258,45 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
   const liveKingWins = revealedClashes.filter((c) => !c.playerWon).length;
 
   const statusHeadline = (() => {
-    if (phase === 'dealing') return 'Dealing blind hands…';
-    if (phase === 'sorting') return 'Presorting Lowest → Highest…';
-    if (phase === 'showdown') return 'Revealing all 7 clashes…';
+    if (phase === 'dealing') return t.statusDealing;
+    if (phase === 'sorting') return t.statusSorting;
+    if (phase === 'showdown') return t.statusShowdown;
     if (phase === 'awaiting-player' && currentKingSlot !== null) {
-      return `Clash ${currentRound + 1}/7 · King leads ${getSlotLabel(currentKingSlot)}`;
+      return t.statusAwaiting(currentRound + 1, t.slotLabel(currentKingSlot));
     }
     if (phase === 'resolving') {
-      return revealMode === 'per-clash' ? 'Revealing…' : 'Locked blind…';
+      return revealMode === 'per-clash'
+        ? t.statusRevealing
+        : t.statusLockedBlind;
     }
     if (phase === 'finished' && analysis) {
       return analysis.playerWon
-        ? `Victory ${analysis.playerScore}–${analysis.kingScore}`
-        : `Defeat ${analysis.playerScore}–${analysis.kingScore}`;
+        ? t.statusVictory(analysis.playerScore, analysis.kingScore)
+        : t.statusDefeat(analysis.playerScore, analysis.kingScore);
     }
     return '';
   })();
 
-  const strategyBadgeLabel = (s: MatchAnalysis['detectedStrategy']) => {
-    switch (s) {
-      case 'sun-tzu':
-        return 'Sun Tzu Shift';
-      case 'mirror':
-        return 'Mirror';
-      case 'reverse':
-        return 'Reverse';
-      default:
-        return 'Custom';
-    }
-  };
-
   return (
     <div className="table-layout">
       {/* MINIMAL CONTROL RIBBON */}
-      <section className="control-ribbon" aria-label="Game controls and stats">
+      <section className="control-ribbon" aria-label={t.revealLabel}>
         <div className="control-groups">
           <div className="control-pill-group">
-            <span className="control-label">Reveal</span>
+            <span className="control-label">{t.revealLabel}</span>
             <button
               type="button"
               className={`pill-btn ${revealMode === 'pure-blind' ? 'active' : ''}`}
               onClick={() => setRevealMode('pure-blind')}
             >
-              Blind
+              {t.revealBlind}
             </button>
             <button
               type="button"
               className={`pill-btn ${revealMode === 'per-clash' ? 'active' : ''}`}
               onClick={() => setRevealMode('per-clash')}
             >
-              Each Clash
+              {t.revealEachClash}
             </button>
           </div>
 
@@ -311,8 +304,8 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
             type="button"
             className={`icon-chip ${soundEnabled ? 'is-on' : ''}`}
             onClick={() => setSoundEnabled((v) => !v)}
-            title={soundEnabled ? 'Mute audio' : 'Enable audio'}
-            aria-label={soundEnabled ? 'Mute audio' : 'Enable audio'}
+            title={soundEnabled ? t.muteAudio : t.enableAudio}
+            aria-label={soundEnabled ? t.muteAudio : t.enableAudio}
           >
             {soundEnabled ? '🔊' : '🔇'}
           </button>
@@ -324,7 +317,7 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
               {stats.won}
               <span className="hud-muted">/{stats.played}</span>
             </span>
-            <span className="hud-label">Won</span>
+            <span className="hud-label">{t.hudWon}</span>
           </div>
           <div className="hud-divider" />
           <div className="hud-stat">
@@ -333,19 +326,19 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                 ? `${Math.round((stats.won / stats.played) * 100)}%`
                 : '—'}
             </span>
-            <span className="hud-label">Rate</span>
+            <span className="hud-label">{t.hudRate}</span>
           </div>
           <div className="hud-divider" />
           <div className="hud-stat">
             <span className="hud-value">{stats.streak}</span>
-            <span className="hud-label">Streak</span>
+            <span className="hud-label">{t.hudStreak}</span>
           </div>
           {stats.played > 0 && (
             <button
               type="button"
               className="reset-stats-btn"
               onClick={() => setStats(INITIAL_STATS)}
-              title="Reset score"
+              title={t.resetScore}
             >
               ↺
             </button>
@@ -360,19 +353,23 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
           <div className="hand-zone-header">
             <div className="player-identity">
               <span className="crest-badge king-crest">♛</span>
-              <h2 className="player-name">King Wei</h2>
+              <h2 className="player-name">{t.kingFullName}</h2>
             </div>
             <div className="match-score-pill">
-              <span className="score-side king-score">King {liveKingWins}</span>
+              <span className="score-side king-score">
+                {t.kingShort} {liveKingWins}
+              </span>
               <span className="score-sep">:</span>
-              <span className="score-side you-score">{livePlayerWins} You</span>
+              <span className="score-side you-score">
+                {livePlayerWins} {t.youShort}
+              </span>
             </div>
           </div>
 
           <div className="sort-axis-row" aria-hidden="true">
-            <span className="axis-tag">Lowest</span>
+            <span className="axis-tag">{t.axisLowest}</span>
             <div className={`axis-line ${phase === 'sorting' ? 'is-sweeping' : ''}`} />
-            <span className="axis-tag">Highest</span>
+            <span className="axis-tag">{t.axisHighest}</span>
           </div>
 
           <div className="hand-cards hand-count-7">
@@ -381,8 +378,9 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                 key={card.id}
                 card={card}
                 owner="king"
-                slotLabel={getSlotLabel(idx)}
+                slotLabel={t.slotLabel(idx)}
                 isFaceUp={false}
+                t={t}
                 size="sm"
                 isSorting={phase === 'sorting'}
                 isPlayed={usedKingSlots.has(idx)}
@@ -408,12 +406,12 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
 
               if (clash) {
                 const outcomeBadge = !isRevealed
-                  ? { text: 'Blind', cls: 'badge-sealed' }
+                  ? { text: t.badgeBlind, cls: 'badge-sealed' }
                   : clash.playerWon
-                    ? { text: 'Win', cls: 'badge-win' }
+                    ? { text: t.badgeWin, cls: 'badge-win' }
                     : clash.isSacrificeSlot
-                      ? { text: 'Sac', cls: 'badge-sacrifice' }
-                      : { text: 'Loss', cls: 'badge-loss' };
+                      ? { text: t.badgeSac, cls: 'badge-sacrifice' }
+                      : { text: t.badgeLoss, cls: 'badge-loss' };
 
                 return (
                   <div
@@ -427,7 +425,10 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                     }`}
                   >
                     <div className="clash-header">
-                      <span className="clash-round-num">R{clash.round}</span>
+                      <span className="clash-round-num">
+                        {t.roundPrefix}
+                        {clash.round}
+                      </span>
                       <span className={`clash-badge ${outcomeBadge.cls}`}>
                         {outcomeBadge.text}
                       </span>
@@ -436,19 +437,21 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                       <PlayingCard
                         card={clash.kingCard}
                         owner="king"
-                        slotLabel={getSlotLabel(clash.kingSlot)}
+                        slotLabel={t.slotLabel(clash.kingSlot)}
                         isFaceUp={isRevealed}
+                        t={t}
                         size="sm"
                         outcome={
                           isRevealed ? (clash.playerWon ? 'loss' : 'win') : null
                         }
                       />
-                      <span className="vs-divider">vs</span>
+                      <span className="vs-divider">{t.vs}</span>
                       <PlayingCard
                         card={clash.playerCard}
                         owner="player"
-                        slotLabel={getSlotLabel(clash.playerSlot)}
+                        slotLabel={t.slotLabel(clash.playerSlot)}
                         isFaceUp={isRevealed}
+                        t={t}
                         size="sm"
                         outcome={
                           isRevealed
@@ -473,21 +476,27 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                     className="clash-column clash-active"
                   >
                     <div className="clash-header">
-                      <span className="clash-round-num">R{idx + 1}</span>
-                      <span className="clash-badge badge-active">Leads</span>
+                      <span className="clash-round-num">
+                        {t.roundPrefix}
+                        {idx + 1}
+                      </span>
+                      <span className="clash-badge badge-active">
+                        {t.badgeLeads}
+                      </span>
                     </div>
                     <div className="clash-pair">
                       <PlayingCard
                         card={committedCard}
                         owner="king"
-                        slotLabel={getSlotLabel(currentKingSlot)}
+                        slotLabel={t.slotLabel(currentKingSlot)}
                         isFaceUp={false}
+                        t={t}
                         size="sm"
                       />
-                      <span className="vs-divider active-vs">vs</span>
+                      <span className="vs-divider active-vs">{t.vs}</span>
                       <div className="counter-drop-slot">
                         <span className="counter-drop-arrow">↑</span>
-                        <span>Pick</span>
+                        <span>{t.pickCard}</span>
                       </div>
                     </div>
                   </div>
@@ -500,7 +509,10 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                   className="clash-column clash-pending"
                 >
                   <div className="clash-header">
-                    <span className="clash-round-num">R{idx + 1}</span>
+                    <span className="clash-round-num">
+                      {t.roundPrefix}
+                      {idx + 1}
+                    </span>
                     <span className="clash-badge badge-pending">—</span>
                   </div>
                   <div className="clash-pending-body">
@@ -522,7 +534,7 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                 <div className="verdict-left">
                   <div className="verdict-title-row">
                     <span className="verdict-stamp">
-                      {analysis.playerWon ? 'VICTORY' : 'DEFEAT'}
+                      {analysis.playerWon ? t.verdictVictory : t.verdictDefeat}
                     </span>
                     <span className="verdict-score">
                       {analysis.playerScore}–{analysis.kingScore}
@@ -530,7 +542,7 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                     <span
                       className={`strategy-tag tag-${analysis.detectedStrategy}`}
                     >
-                      {strategyBadgeLabel(analysis.detectedStrategy)}
+                      {t.strategyName(analysis.detectedStrategy)}
                     </span>
                   </div>
 
@@ -538,41 +550,49 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                     {analysis.detectedStrategy === 'sun-tzu' &&
                       analysis.isMiracleDeal && (
                         <>
-                          <strong>Miracle Flip:</strong> Mirror lost{' '}
-                          {analysis.mirrorScore}–{HAND_SIZE - analysis.mirrorScore}{' '}
-                          on this hand.
+                          <strong>{t.insightMiraclePrefix}</strong>{' '}
+                          {t.insightMiracleBody(
+                            analysis.mirrorScore,
+                            HAND_SIZE - analysis.mirrorScore,
+                          )}
                         </>
                       )}
                     {analysis.detectedStrategy === 'sun-tzu' &&
                       !analysis.isMiracleDeal &&
-                      analysis.playerWon && <>Optimal line · 89.4% long-run edge.</>}
+                      analysis.playerWon && <>{t.insightSunTzuWin}</>}
                     {analysis.detectedStrategy === 'sun-tzu' &&
-                      !analysis.playerWon && <>Unwinnable draw (10.6% of deals).</>}
+                      !analysis.playerWon && <>{t.insightSunTzuLoss}</>}
                     {analysis.detectedStrategy !== 'sun-tzu' &&
                       !analysis.playerWon &&
                       analysis.sunTzuWon && (
                         <>
-                          Sun Tzu&apos;s Shift{' '}
+                          {t.insightCouldHaveWonBefore}
                           <span className="highlight-win">
-                            won {analysis.sunTzuScore}–
-                            {HAND_SIZE - analysis.sunTzuScore}
-                          </span>{' '}
-                          on this exact deal.
+                            {t.insightCouldHaveWonHighlight(
+                              analysis.sunTzuScore,
+                              HAND_SIZE - analysis.sunTzuScore,
+                            )}
+                          </span>
+                          {t.insightCouldHaveWonAfter}
                         </>
                       )}
                     {analysis.detectedStrategy !== 'sun-tzu' &&
                       analysis.playerWon && (
                         <>
-                          Sun Tzu&apos;s Shift also won {analysis.sunTzuScore}–
-                          {HAND_SIZE - analysis.sunTzuScore} (89.4% vs 50% Mirror).
+                          {t.insightAlsoWon(
+                            analysis.sunTzuScore,
+                            HAND_SIZE - analysis.sunTzuScore,
+                          )}
                         </>
                       )}
                     {analysis.detectedStrategy !== 'sun-tzu' &&
                       !analysis.playerWon &&
                       !analysis.sunTzuWon && (
                         <>
-                          Rough draw — Sun Tzu&apos;s Shift scored{' '}
-                          {analysis.sunTzuScore}–{HAND_SIZE - analysis.sunTzuScore}.
+                          {t.insightRoughDraw(
+                            analysis.sunTzuScore,
+                            HAND_SIZE - analysis.sunTzuScore,
+                          )}
                         </>
                       )}
                   </p>
@@ -585,7 +605,7 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                       className="btn-secondary"
                       onClick={() => setShowCounterfactual((v) => !v)}
                     >
-                      {showCounterfactual ? 'Hide Optimal' : 'Optimal Line'}
+                      {showCounterfactual ? t.btnHideOptimal : t.btnOptimalLine}
                     </button>
                   )}
                   <button
@@ -593,14 +613,14 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                     className="btn-secondary"
                     onClick={onOpenStrategyLab}
                   >
-                    Proof →
+                    {t.btnProof}
                   </button>
                   <button
                     type="button"
                     className="btn-primary"
                     onClick={() => startNewDeal(true)}
                   >
-                    Next Hand <span className="kbd-hint">Space</span>
+                    {t.btnNextHand} <span className="kbd-hint">Space</span>
                   </button>
                 </div>
               </div>
@@ -614,17 +634,17 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                         className={`cf-chip ${c.playerWon ? 'cf-win' : 'cf-loss'}`}
                       >
                         <span>
-                          {getSlotLabel(c.playerSlot)} ({c.playerCard.label}
+                          {t.slotLabel(c.playerSlot)} ({c.playerCard.label}
                           {c.playerCard.rank === 15
                             ? '★'
                             : suitSymbol(c.playerCard.suit)}
-                          ) vs {getSlotLabel(c.kingSlot)} ({c.kingCard.label}
+                          ) {t.vs} {t.slotLabel(c.kingSlot)} ({c.kingCard.label}
                           {c.kingCard.rank === 15
                             ? '★'
                             : suitSymbol(c.kingCard.suit)}
                           )
                         </span>
-                        <strong>{c.playerWon ? 'W' : 'S'}</strong>
+                        <strong>{c.playerWon ? t.cfWinCode : t.cfSacCode}</strong>
                       </div>
                     ))}
                   </div>
@@ -637,9 +657,9 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
         {/* PLAYER'S HAND */}
         <div className="hand-zone player-zone">
           <div className="sort-axis-row" aria-hidden="true">
-            <span className="axis-tag">Lowest</span>
+            <span className="axis-tag">{t.axisLowest}</span>
             <div className={`axis-line ${phase === 'sorting' ? 'is-sweeping' : ''}`} />
-            <span className="axis-tag">Highest</span>
+            <span className="axis-tag">{t.axisHighest}</span>
           </div>
 
           <div className="hand-cards hand-count-7">
@@ -652,8 +672,9 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                   key={card.id}
                   card={card}
                   owner="player"
-                  slotLabel={getSlotLabel(idx)}
+                  slotLabel={t.slotLabel(idx)}
                   isFaceUp={false}
+                  t={t}
                   size="sm"
                   interactive={canPlay}
                   isSorting={phase === 'sorting'}
@@ -668,7 +689,7 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
           <div className="hand-zone-header bottom-header">
             <div className="player-identity">
               <span className="crest-badge player-crest">❖</span>
-              <h2 className="player-name">You</h2>
+              <h2 className="player-name">{t.youShort}</h2>
             </div>
 
             {phase !== 'finished' && (
@@ -677,7 +698,7 @@ export const GameTable: React.FC<GameTableProps> = ({ onOpenStrategyLab }) => {
                 className="btn-ghost"
                 onClick={() => startNewDeal(true)}
               >
-                ↻ Redeal
+                {t.redeal}
               </button>
             )}
           </div>

@@ -1,11 +1,13 @@
 import React from 'react';
 import { Card, suitSymbol } from '../game/engine';
+import { Translations } from '../i18n/translations';
 
 interface PlayingCardProps {
   card: Card;
   owner: 'king' | 'player';
   slotLabel: string;
   isFaceUp: boolean;
+  t: Translations;
   size?: 'sm' | 'md' | 'lg';
   interactive?: boolean;
   highlighted?: boolean;
@@ -21,6 +23,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   owner,
   slotLabel,
   isFaceUp,
+  t,
   size = 'md',
   interactive = false,
   highlighted = false,
@@ -52,7 +55,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       <div className={classes} aria-hidden="true">
         <div className="card-ghost-slot">
           <span className="card-ghost-label">{slotLabel}</span>
-          <span className="card-ghost-status">Played</span>
+          <span className="card-ghost-status">{t.playedLabel}</span>
         </div>
       </div>
     );
@@ -66,8 +69,8 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       disabled={!interactive}
       aria-label={
         isFaceUp
-          ? `${owner === 'king' ? "King's" : 'Your'} ${slotLabel} card: ${card.label}${symbol}`
-          : `${owner === 'king' ? "King's" : 'Your'} face-down ${slotLabel} card`
+          ? t.cardAriaFaceUp(owner, slotLabel, `${card.label}${symbol}`)
+          : t.cardAriaFaceDown(owner, slotLabel)
       }
     >
       <div className="card-inner">
@@ -108,7 +111,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             </div>
             <div className="card-slot-pill">{slotLabel}</div>
             {hotkey && interactive && (
-              <span className="card-hotkey" title={`Press ${hotkey}`}>
+              <span className="card-hotkey" title={hotkey}>
                 {hotkey}
               </span>
             )}
@@ -128,7 +131,9 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
 
           <div className="card-front-center">
             <span className="card-center-suit">{symbol}</span>
-            {isEmperor && <span className="card-emperor-tag">EMPEROR</span>}
+            {isEmperor && (
+              <span className="card-emperor-tag">{t.emperorLabel}</span>
+            )}
           </div>
 
           <div className="card-front-slot-tag">{slotLabel}</div>
