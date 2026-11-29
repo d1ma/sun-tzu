@@ -14,6 +14,7 @@ type ActiveTab = 'play' | 'strategy';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('play');
+  const [showRules, setShowRules] = useState(false);
   const [locale, setLocale] = useState<Locale>(() =>
     getLocaleFromPathname(window.location.pathname),
   );
@@ -32,6 +33,18 @@ export const App: React.FC = () => {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    if (!showRules) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowRules(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showRules]);
 
   const handleSelectLocale = (next: Locale) => {
     if (next === locale) return;
@@ -54,6 +67,14 @@ export const App: React.FC = () => {
         </div>
 
         <div className="nav-right">
+          <button
+            type="button"
+            className="how-to-btn"
+            onClick={() => setShowRules(true)}
+          >
+            {t.howToPlayBtn}
+          </button>
+
           <nav className="mode-tabs" aria-label={t.primaryViewAria}>
             <button
               type="button"
@@ -115,6 +136,72 @@ export const App: React.FC = () => {
           {t.footerAmazon}
         </a>
       </footer>
+
+      {showRules && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={() => setShowRules(false)}
+        >
+          <div
+            className="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rules-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header">
+              <h2 id="rules-modal-title" className="modal-title">
+                {t.howToPlayTitle}
+              </h2>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label={t.howToPlayClose}
+                onClick={() => setShowRules(false)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <ol className="rules-list">
+              {t.howToPlayRules.map((rule, i) => (
+                <li key={i} className="rule-item">
+                  <span className="rule-num">{i + 1}</span>
+                  <div>
+                    <strong className="rule-title">{rule.title}</strong>
+                    <p className="rule-body">{rule.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="rules-rank-note">{t.howToPlayRankOrder}</div>
+            <p className="rules-question">{t.howToPlayQuestion}</p>
+
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setShowRules(false);
+                  setActiveTab('strategy');
+                }}
+              >
+                {t.howToPlaySeeStrategy}
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setShowRules(false)}
+              >
+                {t.howToPlayGotIt}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Analytics />
     </div>
   );

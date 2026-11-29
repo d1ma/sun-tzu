@@ -23,6 +23,14 @@ export interface Translations {
   brandTagline: string;
   tabPlay: string;
   tabStrategy: string;
+  howToPlayBtn: string;
+  howToPlayTitle: string;
+  howToPlayClose: string;
+  howToPlayGotIt: string;
+  howToPlaySeeStrategy: string;
+  howToPlayRankOrder: string;
+  howToPlayRules: Array<{ title: string; body: string }>;
+  howToPlayQuestion: string;
   primaryViewAria: string;
   languageAria: string;
 
@@ -143,6 +151,31 @@ const EN: Translations = {
   brandTagline: '7v7 blind presorted hands · King leads first',
   tabPlay: '⚔ Play',
   tabStrategy: '✦ Strategy & Proof',
+  howToPlayBtn: '? How to Play',
+  howToPlayTitle: 'How to Play',
+  howToPlayClose: 'Close rules',
+  howToPlayGotIt: 'Got it',
+  howToPlaySeeStrategy: 'Strategy & Proof →',
+  howToPlayRankOrder: 'Rank order: 2 < 3 < … < J < Q < K < A < ★ Emperor (no ties)',
+  howToPlayRules: [
+    {
+      title: 'Blind presorted hands',
+      body: '14 distinct cards are dealt face-down — 7 to King Wei, 7 to you. Neither player sees the faces, but the Dealer presorts both hands strictly Lowest (#1) to Highest (#7).',
+    },
+    {
+      title: 'The King leads first',
+      body: 'Each round, the King commits one of his face-down cards in an unknown order. You see which sorted slot (#1–#7) he played, never its face.',
+    },
+    {
+      title: 'Choose your counter',
+      body: 'Pick one of your remaining face-down cards to match it (or press 1–7). Every card is played once.',
+    },
+    {
+      title: 'Win 4 of 7 clashes',
+      body: 'Higher card takes the clash. In Blind mode, all 7 clashes reveal together at the end.',
+    },
+  ],
+  howToPlayQuestion: 'Even completely blind, you can beat the King nearly 90% of the time. What’s your optimal strategy?',
   primaryViewAria: 'Primary view',
   languageAria: 'Language',
 
@@ -274,6 +307,31 @@ const RU: Translations = {
   brandTagline: '7 на 7 вслепую по возрастанию · Король ходит первым',
   tabPlay: '⚔ Играть',
   tabStrategy: '✦ Стратегия',
+  howToPlayBtn: '? Правила',
+  howToPlayTitle: 'Как играть',
+  howToPlayClose: 'Закрыть правила',
+  howToPlayGotIt: 'Понятно',
+  howToPlaySeeStrategy: 'Стратегия →',
+  howToPlayRankOrder: 'Старшинство: 2 < 3 < … < J < Q < K < A < ★ Император (ничьих нет)',
+  howToPlayRules: [
+    {
+      title: 'Карты вслепую и по возрастанию',
+      body: '14 разных карт раздаются рубашкой вверх — 7 Королю Вэю и 7 вам. Никто не видит номиналов, но дилер заранее сортирует обе руки от младшей (#1) к старшей (#7).',
+    },
+    {
+      title: 'Король ходит первым',
+      body: 'В каждом из 7 раундов король выкладывает одну из своих закрытых карт в неизвестном порядке. Вы видите только её позицию (#1–#7), но не номинал.',
+    },
+    {
+      title: 'Ваш ответ',
+      body: 'Выберите любую оставшуюся закрытую карту в ответ (или нажмите 1–7). Каждая карта играет один раз.',
+    },
+    {
+      title: 'Выиграйте 4 из 7 раундов',
+      body: 'Старшая карта забирает схватку. В режиме «Вслепую» все 7 пар открываются разом в конце.',
+    },
+  ],
+  howToPlayQuestion: 'Даже играя полностью вслепую, короля можно побеждать почти в 90% партий. Какова оптимальная стратегия?',
   primaryViewAria: 'Основной раздел',
   languageAria: 'Язык',
 
@@ -405,6 +463,31 @@ const ES: Translations = {
   brandTagline: '7 vs 7 a ciegas ordenadas · El Rey empieza',
   tabPlay: '⚔ Jugar',
   tabStrategy: '✦ Estrategia',
+  howToPlayBtn: '? Cómo jugar',
+  howToPlayTitle: 'Cómo jugar',
+  howToPlayClose: 'Cerrar reglas',
+  howToPlayGotIt: 'Entendido',
+  howToPlaySeeStrategy: 'Estrategia →',
+  howToPlayRankOrder: 'Orden: 2 < 3 < … < J < Q < K < A < ★ Emperador (sin empates)',
+  howToPlayRules: [
+    {
+      title: 'Manos ocultas y ordenadas',
+      body: 'Se reparten 14 cartas distintas boca abajo: 7 para el Rey Wei y 7 para ti. Nadie ve los valores, pero el repartidor ordena ambas manos de Menor (#1) a Mayor (#7).',
+    },
+    {
+      title: 'El Rey sale primero',
+      body: 'En cada uno de los 7 duelos, el Rey juega una de sus cartas ocultas en un orden desconocido. Ves qué posición (#1–#7) jugó, nunca su valor.',
+    },
+    {
+      title: 'Elige tu respuesta',
+      body: 'Selecciona una de tus cartas ocultas restantes para enfrentarla (o pulsa 1–7). Cada carta se usa una sola vez.',
+    },
+    {
+      title: 'Gana 4 de 7 duelos',
+      body: 'La carta más alta gana el duelo. En modo «A ciegas», los 7 duelos se revelan al final.',
+    },
+  ],
+  howToPlayQuestion: 'Incluso jugando completamente a ciegas, puedes vencer al Rey casi el 90% de las veces. ¿Cuál es tu estrategia óptima?',
   primaryViewAria: 'Vista principal',
   languageAria: 'Idioma',
 

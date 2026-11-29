@@ -116,6 +116,24 @@ button {
   flex-wrap: wrap;
 }
 
+.how-to-btn {
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 17, 15, 0.85);
+  color: var(--text-secondary);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.how-to-btn:hover {
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+}
+
 .mode-tabs {
   display: inline-flex;
   padding: 4px;
@@ -2036,6 +2054,150 @@ button {
   opacity: 0.9;
 }
 
+/* RULES MODAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 9, 8, 0.78);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: fadeIn 0.16s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  background: linear-gradient(165deg, #142620 0%, #0d1815 100%);
+  border: 1.5px solid var(--border-gold);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeSlideUp 0.18s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ivory);
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(6, 13, 11, 0.7);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modal-close:hover {
+  border-color: var(--border-gold);
+  color: var(--ivory);
+}
+
+.rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rule-item {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.rule-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid rgba(242, 212, 121, 0.45);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.rule-title {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ivory);
+  margin-bottom: 2px;
+}
+
+.rule-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.rules-rank-note {
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(6, 13, 11, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+.rules-question {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
 /* RESPONSIVE */
 @media (max-width: 920px) {
   .lab-grid-two {
@@ -2118,8 +2280,14 @@ button {
     gap: 6px;
   }
 
+  .how-to-btn {
+    padding: 7px 9px;
+    font-size: 11.5px;
+  }
+
   .mode-tabs {
-    flex: 1;
+    flex: 1 1 100%;
+    order: 2;
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
@@ -2127,6 +2295,20 @@ button {
   .lang-btn {
     padding: 6px 7px;
     font-size: 11px;
+  }
+
+  .modal-card {
+    padding: 16px;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal-actions .btn-primary,
+  .modal-actions .btn-secondary {
+    justify-content: center;
   }
 
   .mode-tab {
