@@ -3,11 +3,9 @@ import { Analytics } from '@vercel/analytics/react';
 import { GameTable } from './components/GameTable';
 import { StrategyLab } from './components/StrategyLab';
 import {
-  LOCALES,
   Locale,
   TRANSLATIONS,
   getLocaleFromPathname,
-  getPathForLocale,
 } from './i18n/translations';
 
 type ActiveTab = 'play' | 'strategy';
@@ -45,13 +43,6 @@ export const App: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showRules]);
-
-  const handleSelectLocale = (next: Locale) => {
-    if (next === locale) return;
-    const nextPath = getPathForLocale(next);
-    window.history.pushState({}, '', nextPath);
-    setLocale(next);
-  };
 
   return (
     <div className="app-shell">
@@ -91,24 +82,6 @@ export const App: React.FC = () => {
               {t.tabStrategy}
             </button>
           </nav>
-
-          <div className="lang-switcher" role="group" aria-label={t.languageAria}>
-            {LOCALES.map((code) => (
-              <a
-                key={code}
-                href={getPathForLocale(code)}
-                className={`lang-btn ${locale === code ? 'active' : ''}`}
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                    e.preventDefault();
-                    handleSelectLocale(code);
-                  }
-                }}
-              >
-                {code.toUpperCase()}
-              </a>
-            ))}
-          </div>
         </div>
       </header>
 
